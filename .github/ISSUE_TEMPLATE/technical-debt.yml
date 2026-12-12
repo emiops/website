@@ -1,0 +1,73 @@
+name: Technical debt
+description: Reduce maintenance, performance or operational risk
+labels: ['type: technical-debt']
+body:
+  - type: textarea
+    id: objective
+    attributes:
+      label: Objective
+      description: Describe the debt and the maintenance or operational risk.
+    validations:
+      required: true
+  - type: textarea
+    id: current-behavior
+    attributes:
+      label: Current behavior
+      description: Explain what happens now. Include the page, commit, or observed evidence when available.
+    validations:
+      required: true
+  - type: textarea
+    id: expected-behavior
+    attributes:
+      label: Expected behavior
+      description: Describe the observable result.
+    validations:
+      required: true
+  - type: textarea
+    id: business-value
+    attributes:
+      label: Business value
+      description: Explain the impact. Set the priority, area, and milestone on the issue.
+    validations:
+      required: true
+  - type: textarea
+    id: implementation-plan
+    attributes:
+      label: Implementation plan
+      description: Outline the affected files and the mitigation or migration.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: Acceptance criteria
+      description: Use measurable Markdown checkboxes.
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies
+      description: Link parent, related, or blocking issues. Add native relationships where supported.
+  - type: textarea
+    id: testing
+    attributes:
+      label: Testing requirements
+      description: List the checks needed and the expected browser or device coverage.
+    validations:
+      required: true
+  - type: textarea
+    id: visuals
+    attributes:
+      label: Visual references
+      description: Link design references, before and after screenshots, measurements, or asset provenance.
+  - type: textarea
+    id: notes
+    attributes:
+      label: Implementation and deployment notes
+      description: Include relevant files, decisions, rollout, approval requirements, or rollback details.
+  - type: textarea
+    id: completion
+    attributes:
+      label: Completion summary
+      description: At completion record the changes, paths, tests and results, evidence, limitations, commits and PRs.
