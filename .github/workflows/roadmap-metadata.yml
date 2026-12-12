@@ -1,0 +1,93 @@
+name: Seed EmiOps roadmap metadata
+
+on:
+  push:
+    branches: [codex/roadmap-metadata]
+
+permissions:
+  issues: write
+
+concurrency:
+  group: emiops-roadmap-metadata
+  cancel-in-progress: false
+
+jobs:
+  seed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Configure repository milestones and labels
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import time
+          import urllib.request
+
+          repo = 'https://api.github.com/repos/emiops/website'
+          headers = {
+              'Authorization': 'Bearer ' + os.environ['GH_TOKEN'],
+              'Accept': 'application/vnd.github+json',
+              'User-Agent': 'EmiOps roadmap metadata',
+              'Content-Type': 'application/json',
+          }
+
+          def request(path, method='GET', payload=None):
+              body = None if payload is None else json.dumps(payload).encode()
+              req = urllib.request.Request(repo + '/' + path, headers=headers, method=method, data=body)
+              with urllib.request.urlopen(req, timeout=20) as response:
+                  result = json.load(response)
+              if method in ('POST', 'PATCH'):
+                  time.sleep(1)
+              return result
+
+          phases = [
+              ('Website Audit', 'Repository, live production, visual hierarchy, UX, SEO, accessibility and performance baseline.'),
+              ('Design Foundation', 'Design tokens, type, responsive spacing, containers and reusable UI patterns.'),
+              ('Website Redesign', 'Navigation, hero, offerings, portfolio, process, FAQ and footer.'),
+              ('Graphics & Visual Experience', 'Visual asset workflow, portfolio imagery, visual polish and motion.'),
+              ('Business & Conversion', 'Project inquiry journey, calls to action and owner decisions about any public pricing.'),
+              ('Quality & Performance', 'Accessibility, technical SEO, asset budgets, browser coverage and regression checks.'),
+              ('Production Release', 'Release candidate, owner approval, and post-deployment verification.'),
+              ('Continuous Improvement', 'Issue-driven governance, future opportunities and recurring maintenance.'),
+          ]
+          milestones = {m['title']:m for m in request('milestones?state=all&per_page=100')}
+          for index, (name, description) in enumerate(phases, start=1):
+              title = f'M{index} — {name}'
+              if title not in milestones:
+                  milestones[title] = request('milestones', 'POST', {'title':title,'description':description})
+              print(title, milestones[title]['number'], flush=True)
+
+          labels = [
+              ('type: feature','a2eeef','New public capability'),
+              ('type: technical-debt','d4c5f9','Maintenance, simplification or risk reduction'),
+              ('type: research','c5def5','Evidence gathering, decisions or feasibility'),
+              ('priority: P0','b60205','Critical production, security or business functionality'),
+              ('priority: P1','d93f0b','High impact or essential dependency'),
+              ('priority: P2','fbca04','Standard feature or meaningful improvement'),
+              ('priority: P3','c2e0c6','Optional enhancement or experiment'),
+              ('blocked','b60205','Cannot proceed until the documented blocker is resolved'),
+              ('needs-owner-review','fef2c0','Business or production approval required'),
+          ]
+          areas = ['ux', 'ui', 'frontend', 'backend', 'infrastructure', 'seo', 'accessibility', 'performance', 'security', 'graphics', 'ai', 'testing']
+          labels += [('area: ' + area, '1d76db', 'Work in ' + area) for area in areas]
+          statuses = [
+              ('backlog','ededed'), ('ready','c2e0c6'), ('in progress','1d76db'),
+              ('in review','d4c5f9'), ('testing','bfdadc'), ('ready for deployment','006b75'),
+              ('done','0e8a16'),
+          ]
+          labels += [('status: ' + name, color, 'Workflow status while the Projects board is unavailable') for name,color in statuses]
+          present = {label['name'] for label in request('labels?per_page=100')}
+          for name, color, description in labels:
+              if name not in present:
+                  request('labels', 'POST', {'name':name,'color':color,'description':description})
+              print(name, flush=True)
+
+          issue = request('issues/1')
+          governance_labels = sorted(set([label['name'] for label in issue['labels']] + ['priority: P1','area: infrastructure','status: in progress']))
+          request('issues/1','PATCH',{'labels': governance_labels,'milestone':milestones['M8 — Continuous Improvement']['number']})
+          print('Roadmap bootstrap issue updated', flush=True)
+          PY
