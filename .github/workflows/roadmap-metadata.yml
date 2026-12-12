@@ -1,4 +1,4 @@
-name: Seed EmiOps roadmap metadata
+name: Link EmiOps roadmap issues
 
 on:
   push:
@@ -12,11 +12,11 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  seed:
+  link:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Configure repository milestones and labels
+      - name: Link native issue relationships
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
@@ -26,68 +26,41 @@ jobs:
           import os
           import time
           import urllib.request
-
           repo = 'https://api.github.com/repos/emiops/website'
           headers = {
               'Authorization': 'Bearer ' + os.environ['GH_TOKEN'],
               'Accept': 'application/vnd.github+json',
-              'User-Agent': 'EmiOps roadmap metadata',
+              'User-Agent': 'EmiOps roadmap relationships',
               'Content-Type': 'application/json',
           }
 
-          def request(path, method='GET', payload=None):
-              body = None if payload is None else json.dumps(payload).encode()
+          def request(path, method='GET', data=None):
+              body = None if data is None else json.dumps(data).encode()
               req = urllib.request.Request(repo + '/' + path, headers=headers, method=method, data=body)
               with urllib.request.urlopen(req, timeout=20) as response:
                   result = json.load(response)
-              if method in ('POST', 'PATCH'):
-                  time.sleep(1)
+              if method != 'GET':
+                  time.sleep(1.1)
               return result
 
-          phases = [
-              ('Website Audit', 'Repository, live production, visual hierarchy, UX, SEO, accessibility and performance baseline.'),
-              ('Design Foundation', 'Design tokens, type, responsive spacing, containers and reusable UI patterns.'),
-              ('Website Redesign', 'Navigation, hero, offerings, portfolio, process, FAQ and footer.'),
-              ('Graphics & Visual Experience', 'Visual asset workflow, portfolio imagery, visual polish and motion.'),
-              ('Business & Conversion', 'Project inquiry journey, calls to action and owner decisions about any public pricing.'),
-              ('Quality & Performance', 'Accessibility, technical SEO, asset budgets, browser coverage and regression checks.'),
-              ('Production Release', 'Release candidate, owner approval, and post-deployment verification.'),
-              ('Continuous Improvement', 'Issue-driven governance, future opportunities and recurring maintenance.'),
-          ]
-          milestones = {m['title']:m for m in request('milestones?state=all&per_page=100')}
-          for index, (name, description) in enumerate(phases, start=1):
-              title = f'M{index} — {name}'
-              if title not in milestones:
-                  milestones[title] = request('milestones', 'POST', {'title':title,'description':description})
-              print(title, milestones[title]['number'], flush=True)
+          plan = json.loads('[{"number":2,"id":6965499877,"parent":null,"dependencies":[]},{"number":3,"id":6965500295,"parent":1,"dependencies":[]},{"number":4,"id":6965500751,"parent":null,"dependencies":[6965499877]},{"number":5,"id":6965501201,"parent":4,"dependencies":[6965499877]},{"number":6,"id":6965501637,"parent":4,"dependencies":[6965501201]},{"number":7,"id":6965502081,"parent":null,"dependencies":[6965500751]},{"number":8,"id":6965502515,"parent":7,"dependencies":[]},{"number":9,"id":6965503379,"parent":7,"dependencies":[]},{"number":10,"id":6965503815,"parent":7,"dependencies":[]},{"number":11,"id":6965504240,"parent":null,"dependencies":[6965500751]},{"number":12,"id":6965504619,"parent":11,"dependencies":[]},{"number":13,"id":6965505450,"parent":11,"dependencies":[]},{"number":14,"id":6965505913,"parent":11,"dependencies":[6965505450,6965503379]},{"number":15,"id":6965506325,"parent":11,"dependencies":[6965500751]},{"number":16,"id":6965506806,"parent":null,"dependencies":[]},{"number":17,"id":6965507248,"parent":16,"dependencies":[]},{"number":18,"id":6965508104,"parent":16,"dependencies":[]},{"number":19,"id":6965508516,"parent":null,"dependencies":[6965499877]},{"number":20,"id":6965508932,"parent":19,"dependencies":[6965501201]},{"number":21,"id":6965509389,"parent":19,"dependencies":[6965499877]},{"number":22,"id":6965509835,"parent":19,"dependencies":[6965499877,6965501201]},{"number":23,"id":6965510235,"parent":null,"dependencies":[6965501201]},{"number":24,"id":6965510622,"parent":23,"dependencies":[]},{"number":25,"id":6965511526,"parent":null,"dependencies":[]}]')
+          for item in plan:
+              if item['parent']:
+                  path = 'issues/%d/sub_issues' % item['parent']
+                  siblings = request(path)
+                  if item['id'] not in {child['id'] for child in siblings}:
+                      request(path, 'POST', {'sub_issue_id':item['id']})
+                  print('Sub-issue', item['parent'], item['number'], flush=True)
+              if item['dependencies']:
+                  path = 'issues/%d/dependencies/blocked_by' % item['number']
+                  existing = {blocker['id'] for blocker in request(path)}
+                  for blocker in item['dependencies']:
+                      if blocker not in existing:
+                          request(path, 'POST', {'issue_id':blocker})
+                      print('Dependency', item['number'], blocker, flush=True)
 
-          labels = [
-              ('type: feature','a2eeef','New public capability'),
-              ('type: technical-debt','d4c5f9','Maintenance, simplification or risk reduction'),
-              ('type: research','c5def5','Evidence gathering, decisions or feasibility'),
-              ('priority: P0','b60205','Critical production, security or business functionality'),
-              ('priority: P1','d93f0b','High impact or essential dependency'),
-              ('priority: P2','fbca04','Standard feature or meaningful improvement'),
-              ('priority: P3','c2e0c6','Optional enhancement or experiment'),
-              ('blocked','b60205','Cannot proceed until the documented blocker is resolved'),
-              ('needs-owner-review','fef2c0','Business or production approval required'),
-          ]
-          areas = ['ux', 'ui', 'frontend', 'backend', 'infrastructure', 'seo', 'accessibility', 'performance', 'security', 'graphics', 'ai', 'testing']
-          labels += [('area: ' + area, '1d76db', 'Work in ' + area) for area in areas]
-          statuses = [
-              ('backlog','ededed'), ('ready','c2e0c6'), ('in progress','1d76db'),
-              ('in review','d4c5f9'), ('testing','bfdadc'), ('ready for deployment','006b75'),
-              ('done','0e8a16'),
-          ]
-          labels += [('status: ' + name, color, 'Workflow status while the Projects board is unavailable') for name,color in statuses]
-          present = {label['name'] for label in request('labels?per_page=100')}
-          for name, color, description in labels:
-              if name not in present:
-                  request('labels', 'POST', {'name':name,'color':color,'description':description})
-              print(name, flush=True)
-
-          issue = request('issues/1')
-          governance_labels = sorted(set([label['name'] for label in issue['labels']] + ['priority: P1','area: infrastructure','status: in progress']))
-          request('issues/1','PATCH',{'labels': governance_labels,'milestone':milestones['M8 — Continuous Improvement']['number']})
-          print('Roadmap bootstrap issue updated', flush=True)
+          audit = request('milestones/1')
+          if audit['state'] == 'open' and audit['open_issues'] == 0 and audit['closed_issues'] > 0:
+              request('milestones/1', 'PATCH', {'state':'closed'})
+              print('Closed verified audit milestone', flush=True)
           PY
