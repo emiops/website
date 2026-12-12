@@ -16,10 +16,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261212">
+  <link rel="preload" href="assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=20261212b">
   <script defer src="script.js?v=20261212"></script>
   <script type="application/ld+json">
     {
@@ -40,7 +38,7 @@
   <header class="header">
     <nav class="nav container" aria-label="Primary navigation">
       <a href="#hero" class="logo" aria-label="EmiOps home">
-        <img src="assets/logo-compact.png" alt="EmiOps" class="logo-img" width="195" height="123">
+        <img src="assets/logo-compact.webp" alt="EmiOps" class="logo-img" width="195" height="123">
         <span class="logo-text" aria-hidden="true">Emi<span>Ops</span></span>
       </a>
       <button class="nav-toggle" type="button" aria-label="Open menu" aria-controls="primary-navigation" aria-expanded="false">
@@ -57,14 +55,26 @@
 
   <main id="main-content" tabindex="-1">
     <section class="hero" id="hero" tabindex="-1">
-      <div class="container">
-        <p class="eyebrow">Kingston, Jamaica · Working worldwide</p>
-        <h1>Websites and web apps for growing businesses</h1>
-        <p class="hero-description">EmiOps designs fast websites and builds the software behind them, from customer portals and booking systems to interactive maps and data dashboards.</p>
-        <div class="actions">
-          <a href="#contact" class="btn btn-primary">Discuss a project</a>
-          <a href="#projects" class="btn btn-secondary">Explore our work</a>
+      <div class="container hero-layout">
+        <div>
+          <p class="eyebrow">Kingston, Jamaica · Working worldwide</p>
+          <h1>Websites and web apps for growing businesses</h1>
+          <p class="hero-description">EmiOps designs and builds business websites, customer portals, booking systems, interactive maps and data dashboards.</p>
+          <div class="actions">
+            <a href="#contact" class="btn btn-primary">Start a project</a>
+            <a href="#projects" class="btn btn-secondary">See our work</a>
+          </div>
         </div>
+        <a class="hero-preview" href="#yaamap">
+          <img src="assets/projects/yaamap.webp" alt="" width="960" height="680" decoding="async">
+          <div class="hero-preview-caption">
+            <div>
+              <strong>YaaMap</strong>
+              <span>Interactive map of Jamaica</span>
+            </div>
+            <span class="hero-preview-arrow" aria-hidden="true">↓</span>
+          </div>
+        </a>
       </div>
     </section>
 
@@ -72,30 +82,24 @@
       <div class="container">
         <div class="section-heading">
           <h2>Selected projects</h2>
-          <p>Business websites, community platforms and tools built around real workflows.</p>
         </div>
 
-        <article class="project-feature">
+        <article class="project-feature" id="yaamap" tabindex="-1">
           <div class="feature-copy">
-            <p class="eyebrow">Jamaica travel and community platform</p>
+            <p class="eyebrow">Travel and community platform</p>
             <h3>YaaMap</h3>
             <p>Explore Jamaica through an interactive island map, local guides and tools for residents and visitors.</p>
-            <ul class="feature-list">
-              <li><strong>Maps and places.</strong> Find beaches, waterfalls and other places by parish, get directions, and save or suggest pins.</li>
-              <li><strong>Property listings.</strong> Browse residential rentals and homes for sale, with filters for parish and bedroom count.</li>
-              <li><strong>Local tools.</strong> Look up Jamaican Patwa, convert currencies and read guides before you go.</li>
-              <li><strong>Telegram community.</strong> Ask local questions through the bot that leads to the Jamaica residents’ chat.</li>
-            </ul>
             <div class="actions">
               <a class="btn btn-primary" href="https://yaamap.com/">Explore YaaMap</a>
               <a class="project-link" href="https://yaamap.com/map/">Open the map <span aria-hidden="true">↗</span></a>
-              <a class="project-link" href="https://t.me/Yaamap_bot?start=site_footer">Ask residents on Telegram <span aria-hidden="true">↗</span></a>
             </div>
           </div>
-          <figure class="feature-media">
-            <img src="assets/projects/yaamap.webp" alt="YaaMap’s interactive map of Jamaica with coastal and inland places marked" width="960" height="680" loading="lazy" decoding="async">
-            <figcaption><a href="https://yaamap.com/credits/">Map and photo credits</a></figcaption>
-          </figure>
+          <ul class="feature-list" role="list">
+            <li><strong>Maps and places</strong> Find beaches, waterfalls and other places by parish, get directions, and save or suggest pins. <a href="https://yaamap.com/credits/">Map and photo credits</a></li>
+            <li><strong>Property listings</strong> Browse residential rentals and homes for sale by parish and bedroom count.</li>
+            <li><strong>Local tools</strong> Look up Jamaican Patwa, convert currencies and read guides before you go.</li>
+            <li><strong>Telegram community</strong> <a href="https://t.me/Yaamap_bot?start=site_footer">Ask residents on Telegram</a> via the bot that connects you to the Jamaica chat.</li>
+          </ul>
         </article>
 
         <div class="projects-grid">
@@ -251,9 +255,11 @@
     </section>
 
     <section class="contact" id="contact" tabindex="-1">
-      <div class="container">
-        <h2>Tell us what you’re building</h2>
-        <p>Share what you need, who it’s for and when you’d like to launch. We aim to reply within one business day.</p>
+      <div class="container contact-layout">
+        <div>
+          <h2>Tell us what you’re building</h2>
+          <p>Share what you need, who it’s for and when you’d like to launch. We aim to reply within one business day.</p>
+        </div>
         <div class="actions">
           <a class="btn btn-primary" href="mailto:hello@emiops.com?subject=New%20project%20enquiry">Email hello@emiops.com</a>
           <a class="btn btn-secondary" href="https://linkedin.com/in/mikhail-khvoiko">Connect on LinkedIn <span aria-hidden="true">↗</span></a>
