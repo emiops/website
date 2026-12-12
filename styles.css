@@ -381,6 +381,10 @@ a {
   padding-block: var(--section-space);
 }
 
+.projects {
+  padding-block-start: clamp(36px, 5vw, 64px);
+}
+
 .section-heading {
   margin-bottom: clamp(20px, 3vw, 34px);
 }
@@ -647,17 +651,15 @@ a {
   }
 }
 
-@media (max-width: 800px) {
+@media (max-width: 720px) {
   .hero-layout {
     grid-template-columns: minmax(0, 1fr);
   }
 
   .hero-preview {
-    width: min(100%, 520px);
+    width: min(100%, 440px);
   }
-}
 
-@media (max-width: 720px) {
   .header {
     position: static;
   }
