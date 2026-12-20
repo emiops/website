@@ -105,11 +105,13 @@ a {
 }
 
 .header {
+  --focus: var(--mint);
   position: sticky;
   top: 0;
   z-index: 10;
-  border-bottom: 1px solid var(--line);
-  background: var(--paper);
+  border-bottom: 1px solid #436276;
+  background: var(--ink);
+  color: var(--paper);
 }
 
 .nav {
@@ -122,33 +124,32 @@ a {
 
 .logo {
   display: inline-flex;
+  min-height: 44px;
+  flex: 0 0 auto;
   align-items: center;
-  color: var(--ink);
+  gap: 8px;
+  color: var(--paper);
   text-decoration: none;
 }
 
-.logo-img {
+.logo-mark {
   display: block;
-  width: auto;
-  height: 60px;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  color: var(--mint);
 }
 
 .logo-text {
-  display: none;
-  font-size: 1.6rem;
+  font-size: 1.35rem;
   font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  white-space: nowrap;
 }
 
 .logo-text span {
-  color: var(--accent);
-}
-
-.logo.image-failed .logo-img {
-  display: none;
-}
-
-.logo.image-failed .logo-text {
-  display: inline;
+  color: var(--mint);
 }
 
 .nav-links {
@@ -168,11 +169,11 @@ a {
 }
 
 .nav-links a:not(.btn) {
-  color: var(--ink);
+  color: var(--paper);
 }
 
 .nav-links a:not(.btn):hover {
-  color: var(--accent);
+  color: var(--mint);
   text-decoration: underline;
 }
 
@@ -185,10 +186,10 @@ a {
   align-items: center;
   justify-content: center;
   gap: 5px;
-  border: 1px solid var(--line);
+  border: 1px solid #7199a6;
   border-radius: 8px;
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
   cursor: pointer;
 }
 
@@ -353,12 +354,14 @@ a {
   color: var(--ink);
 }
 
+.header .btn-primary,
 .hero .btn-primary,
 .contact .btn-primary {
   background: var(--mint);
   color: var(--ink);
 }
 
+.header .btn-primary:hover,
 .hero .btn-primary:hover,
 .contact .btn-primary:hover {
   background: var(--mint-hover);
@@ -441,6 +444,78 @@ a {
   display: block;
   margin-bottom: 3px;
   color: var(--ink);
+}
+
+.dothere-status {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+.dothere-status li {
+  padding-block: 9px 0;
+}
+
+.status-label {
+  display: inline-block;
+  margin-block-end: 4px;
+  padding: 2px 8px;
+  border: 1px solid #a8c8c4;
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--accent-hover);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.status-pending {
+  border-color: #c4d0d7;
+  color: var(--text);
+}
+
+.dothere-branches {
+  grid-column: 1 / -1;
+  min-width: 0;
+  padding-top: 16px;
+  border-top: 1px solid #a8c8c4;
+}
+
+.dothere-branches h4,
+.dothere-branch h5 {
+  margin: 0;
+  line-height: 1.25;
+}
+
+.dothere-branches h4 {
+  margin-bottom: 12px;
+  font-size: 1rem;
+}
+
+.dothere-branch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 12px;
+}
+
+.dothere-branch {
+  min-width: 0;
+  padding: 12px 16px 6px;
+  border: 1px solid #cde2df;
+  border-radius: 10px;
+  background: var(--paper);
+}
+
+.dothere-branch h5 {
+  margin-bottom: 4px;
+  font-size: 1.1rem;
+}
+
+.dothere-branch h5 span,
+.dothere-branch p {
+  color: var(--text);
+}
+
+.dothere-branch .actions {
+  gap: 0 14px;
 }
 
 .service-card li::marker {
@@ -664,6 +739,15 @@ a {
     position: static;
   }
 
+  .logo-mark {
+    width: 28px;
+    height: 28px;
+  }
+
+  .logo-text {
+    font-size: 1.2rem;
+  }
+
   .nav {
     flex-wrap: wrap;
   }
@@ -695,9 +779,9 @@ a {
     gap: 4px;
     padding: 12px var(--gutter) 16px;
     overflow-y: auto;
-    border-bottom: 1px solid var(--line);
-    background: var(--paper);
-    box-shadow: 0 10px 20px rgb(16 36 58 / 10%);
+    border-bottom: 1px solid #436276;
+    background: var(--ink);
+    box-shadow: 0 10px 20px rgb(16 36 58 / 25%);
   }
 
   .menu-ready .open .nav-links {
