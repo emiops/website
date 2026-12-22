@@ -2,6 +2,8 @@ const nav = document.querySelector('.nav');
 const toggle = nav.querySelector('.nav-toggle');
 const menu = document.getElementById(toggle.getAttribute('aria-controls'));
 const mobile = window.matchMedia('(max-width: 720px)');
+let focusedMenuControl = null;
+
 function setMenuOpen(isOpen) {
   nav.classList.toggle('open', isOpen);
   toggle.setAttribute('aria-expanded', String(isOpen));
@@ -20,12 +22,15 @@ nav.addEventListener('click', (event) => {
 
 document.addEventListener('click', (event) => {
   if (!nav.contains(event.target)) {
+    focusedMenuControl = null;
     setMenuOpen(false);
   }
 });
 
 document.addEventListener('focusin', (event) => {
-  if (!menu.contains(event.target) && event.target !== toggle) {
+  const isMenuControl = menu.contains(event.target) || event.target === toggle;
+  focusedMenuControl = isMenuControl ? event.target : null;
+  if (!isMenuControl) {
     setMenuOpen(false);
   }
 });
@@ -38,9 +43,10 @@ document.addEventListener('keydown', (event) => {
 });
 
 mobile.addEventListener('change', () => {
-  if (mobile.matches && menu.contains(document.activeElement)) {
+  // A control hidden by the new breakpoint may already have lost browser focus.
+  if (mobile.matches && menu.contains(focusedMenuControl)) {
     toggle.focus();
-  } else if (!mobile.matches && document.activeElement === toggle) {
+  } else if (!mobile.matches && focusedMenuControl === toggle) {
     menu.querySelector('a').focus();
   }
   setMenuOpen(false);
