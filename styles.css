@@ -264,7 +264,7 @@ a {
 
 .hero {
   --focus: var(--sun);
-  padding-block: clamp(36px, 5vw, 72px);
+  padding-block: clamp(24px, 3.4vw, 48px);
   background:
     repeating-radial-gradient(ellipse 35% 70% at 90% 15%, transparent 0 28px, rgb(95 214 194 / 7%) 29px, transparent 30px 41px),
     linear-gradient(110deg, var(--ink), var(--sea) 58%, #08354a);
