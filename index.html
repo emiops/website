@@ -11,14 +11,16 @@
   <meta property="og:title" content="EmiOps — Websites and web apps built in Jamaica">
   <meta property="og:description" content="Web design, application development and cloud engineering from Kingston, Jamaica.">
   <meta property="og:url" content="https://emiops.com/">
-  <meta property="og:image" content="https://emiops.com/assets/emiops-eo-logo.png">
-  <meta property="og:image:alt" content="EmiOps logo">
+  <meta property="og:image" content="https://emiops.com/assets/brand/website-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="EmiOps. Software built in Kingston. Web apps, interactive maps and cloud infrastructure.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/emiops-eo-96.png" type="image/png" sizes="96x96">
   <link rel="apple-touch-icon" href="assets/emiops-eo-touch.png" sizes="180x180">
-  <link rel="preload" href="assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261220c">
-  <script defer src="script.js?v=20261220b"></script>
+  <link rel="preload" href="assets/fonts/Manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=20261222a">
+  <script defer src="script.js?v=20261222a"></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -29,7 +31,7 @@
       "email": "hello@emiops.com",
       "description": "Website design, web application development and cloud engineering services based in Kingston, Jamaica.",
       "areaServed": ["Jamaica", "Caribbean", "Worldwide"],
-      "sameAs": ["https://linkedin.com/in/mikhail-khvoiko"]
+      "sameAs": ["https://www.linkedin.com/company/emiops/"]
     }
   </script>
 </head>
@@ -56,25 +58,19 @@
   <main id="main-content" tabindex="-1">
     <section class="hero" id="hero" tabindex="-1">
       <div class="container hero-layout">
-        <div>
-          <p class="eyebrow">Kingston, Jamaica · Working worldwide</p>
-          <h1>Websites and web apps for growing businesses</h1>
-          <p class="hero-description">EmiOps designs and builds business websites, customer portals, booking systems, interactive maps and data dashboards.</p>
+        <div class="hero-copy">
+          <p class="eyebrow">EmiOps · Jamaica</p>
+          <h1>Software built <span>in Kingston.</span></h1>
+          <p class="hero-description">We build websites, web apps and interactive maps for businesses in Jamaica and around the world. We also manage the cloud infrastructure they run on.</p>
           <div class="actions">
             <a href="#contact" class="btn btn-primary">Start a project</a>
             <a href="#projects" class="btn btn-secondary">See our work</a>
           </div>
         </div>
-        <a class="hero-preview" href="#dothere">
-          <img src="assets/projects/yaamap.webp" alt="" width="960" height="680" decoding="async">
-          <div class="hero-preview-caption">
-            <div>
-              <strong>DotHere.app</strong>
-              <span>Local maps, starting with Jamaica and China</span>
-            </div>
-            <span class="hero-preview-arrow" aria-hidden="true">↓</span>
-          </div>
-        </a>
+        <figure class="hero-visual">
+          <img src="assets/brand/jamaica.webp" alt="Map of Jamaica with Kingston marked on the southeast coast" width="960" height="432" fetchpriority="high">
+          <figcaption>Map data · <a href="https://data.humdata.org/dataset/cod-ab-jam">SDC / UN OCHA</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a></figcaption>
+        </figure>
       </div>
     </section>
 
@@ -84,18 +80,26 @@
           <h2>Selected projects</h2>
         </div>
 
-        <article class="project-feature dothere-feature" id="dothere" aria-labelledby="dothere-title" tabindex="-1">
+        <article class="project-feature" id="dothere" aria-labelledby="dothere-title" tabindex="-1">
           <div class="feature-copy">
-            <p class="eyebrow">EmiOps flagship · Maps and community</p>
+            <p class="eyebrow">Flagship project · Maps and community</p>
             <h3 id="dothere-title">DotHere.app</h3>
-            <p>Local knowledge, mapped worldwide. DotHere brings interactive maps, travel guides and places shared by residents into one platform.</p>
+            <p>Explore interactive maps, travel guides and places shared by residents, starting in Jamaica and Huizhou, China.</p>
             <div class="actions">
-              <a class="btn btn-primary" href="https://dothere.app/">Open DotHere <span aria-hidden="true">↗</span></a>
+              <a class="btn btn-primary" href="https://dothere.app/en/jamaica/map">Open the Jamaica map <span aria-hidden="true">↗</span></a>
               <a class="project-link" href="https://dothere.app/en/apps">Apps &amp; AI connector <span aria-hidden="true">↗</span></a>
             </div>
           </div>
 
-          <ul class="feature-list dothere-status" role="list" aria-label="Platform availability">
+          <figure class="feature-visual">
+            <img src="assets/projects/yaamap.webp"
+              srcset="assets/projects/yaamap-640.webp 640w, assets/projects/yaamap.webp 960w"
+              sizes="(max-width: 720px) calc(100vw - 84px), (max-width: 1280px) 48vw, 610px"
+              alt="The interactive map showing places across Jamaica" width="960" height="680" loading="lazy" decoding="async">
+            <figcaption>Jamaica on DotHere.app · Earlier YaaMap interface</figcaption>
+          </figure>
+
+          <ul class="feature-list" role="list" aria-label="Platform availability">
             <li><span class="status-label">Available</span><strong>Web maps and guides</strong> Explore places, read local guides and suggest a new point on the map.</li>
             <li><span class="status-label">Available</span><strong>MCP connector</strong> Compatible AI assistants can look up guides and verified places. Signed-in contributors can submit places for review.</li>
             <li><span class="status-label status-pending">In development</span><strong>iOS and Android</strong> Internal iOS testing is underway. We’re preparing public releases for the App Store and Google Play.</li>
@@ -105,17 +109,17 @@
             <h4 id="dothere-regions">Local projects on DotHere</h4>
             <div class="dothere-branch-grid">
               <article class="dothere-branch" id="yaamap" tabindex="-1">
-                <h5>YaaMap <span>· Jamaica</span></h5>
+                <h5>Jamaica</h5>
                 <p>An island map and local guides for residents and visitors.</p>
                 <div class="actions">
                   <a class="project-link" href="https://dothere.app/en/jamaica">Explore Jamaica</a>
-                  <a class="project-link" href="https://dothere.app/en/jamaica/map">Open the Jamaica map</a>
+                  <a class="project-link" href="https://dothere.app/en">Explore DotHere.app</a>
                   <a class="project-link" href="https://dothere.app/en/jamaica/credits">Map and photo credits</a>
                   <a class="project-link" href="https://t.me/Yaamap_bot?start=site_footer">Ask residents on Telegram</a>
                 </div>
               </article>
               <article class="dothere-branch">
-                <h5>Silver Beach <span>· Huizhou, China</span></h5>
+                <h5>Huizhou, China</h5>
                 <p>A district map, bilingual guides and a residents’ community.</p>
                 <div class="actions">
                   <a class="project-link" href="https://dothere.app/en/china/huizhou">Explore Huizhou</a>
@@ -182,8 +186,8 @@
 
     <section class="services" id="services" tabindex="-1">
       <div class="container">
-        <div class="section-heading">
-          <h2>Website and web application services</h2>
+        <div class="section-heading split-heading">
+          <h2>What we build</h2>
           <p>Launch a new site, rebuild an existing one, or move a business workflow online.</p>
         </div>
 
@@ -235,7 +239,7 @@
           </li>
           <li>
             <h3>Design and build</h3>
-            <p>We share a working preview and connect the systems your site needs.</p>
+            <p>We use AI-assisted design and development, share a working preview and connect the systems your site needs.</p>
           </li>
           <li>
             <h3>Launch and support</h3>
@@ -273,7 +277,7 @@
         </div>
         <div class="actions">
           <a class="btn btn-primary" href="mailto:hello@emiops.com?subject=New%20project%20enquiry">Email hello@emiops.com</a>
-          <a class="btn btn-secondary" href="https://linkedin.com/in/mikhail-khvoiko">Connect on LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-secondary" href="https://www.linkedin.com/company/emiops/">EmiOps on LinkedIn <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>
@@ -282,7 +286,10 @@
   <footer class="footer">
     <div class="container">
       <p>&copy; 2026 EmiOps</p>
-      <a href="#hero">Back to top <span aria-hidden="true">↑</span></a>
+      <div class="actions">
+        <a href="https://www.linkedin.com/in/mikhail-khvoiko/">Mikhail on LinkedIn <span aria-hidden="true">↗</span></a>
+        <a href="#hero">Back to top <span aria-hidden="true">↑</span></a>
+      </div>
     </div>
   </footer>
 </body>
